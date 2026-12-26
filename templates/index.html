@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Check suspicious URLs and SMS messages for common scam warning signs with ShadowNet.">
+  <title>ShadowNet | Link &amp; Message Safety</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ShadowNet home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">SHADOWNET<small>PERSONAL SECURITY CHECKER</small></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#scanner">Safety check</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <span class="online"><i></i> RUNNING LOCALLY</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> A PAUSE BEFORE THE CLICK</div>
+      <h1>A little more certainty.<br><span>A lot less risk.</span></h1>
+      <p>Check a link or message for common scam warning signs before you click, reply, or share anything.</p>
+      <div class="privacy-note"><span aria-hidden="true">◈</span> Your checks stay on this device</div>
+    </section>
+
+    <section id="scanner" class="scanner-grid" aria-label="Security check tools">
+      <article class="panel">
+        <div class="panel-head">
+          <div class="icon" aria-hidden="true">↗</div>
+          <div><div class="panel-kicker">LINK CHECK</div><h2>Check a website</h2><p>Look for suspicious URL patterns</p></div>
+          <span class="panel-index">01</span>
+        </div>
+        <form id="urlForm" novalidate>
+          <label for="urlInput">PASTE A WEBSITE ADDRESS</label>
+          <div class="input-wrap"><span aria-hidden="true">⌕</span><input id="urlInput" name="url" type="text" placeholder="https://example.com" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="urlHint"></div>
+          <p class="field-hint" id="urlHint">You can enter a domain with or without https://</p>
+          <button id="urlButton" class="primary" type="submit"><span>CHECK LINK</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+        <div id="urlResult" class="result hidden" aria-live="polite"></div>
+        <button class="example-button" type="button" data-example="url">Try a sample link <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div class="icon sms" aria-hidden="true">✉</div>
+          <div><div class="panel-kicker">MESSAGE CHECK</div><h2>Check a text message</h2><p>Spot common pressure tactics and lures</p></div>
+          <span class="panel-index">02</span>
+        </div>
+        <form id="smsForm" novalidate>
+          <label for="smsInput">PASTE THE MESSAGE</label>
+          <textarea id="smsInput" name="message" rows="4" placeholder="Paste a suspicious message here..." aria-describedby="smsHint"></textarea>
+          <p class="field-hint" id="smsHint">Avoid pasting private details, codes, or passwords.</p>
+          <button id="smsButton" class="primary blue" type="submit"><span>CHECK MESSAGE</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+        <div id="smsResult" class="result hidden" aria-live="polite"></div>
+        <button class="example-button" type="button" data-example="sms">Try a sample message <span aria-hidden="true">→</span></button>
+      </article>
+    </section>
+
+    <section class="notice" aria-label="Safety reminder">
+      <div class="notice-icon" aria-hidden="true">!</div>
+      <div><strong>Use your judgment, too</strong><p>This is a basic pattern checker, not a live reputation service. A low-risk result cannot guarantee something is safe. Never share one-time codes, passwords, PINs, or banking details.</p></div>
+    </section>
+    <section id="how-it-works" class="features" aria-label="How the checker works">
+      <div><span>01 / CHECK</span><strong>Paste, don't open</strong><p>Put the link or message here instead of opening it to find out where it goes.</p></div>
+      <div><span>02 / REVIEW</span><strong>See the signals</strong><p>Get a simple score and plain-language reasons behind the result.</p></div>
+      <div><span>03 / DECIDE</span><strong>Verify independently</strong><p>Contact organizations through their official app or website, not a message link.</p></div>
+    </section>
+  </main>
+  <footer><span class="footer-brand">SHADOWNET</span><span>LOCAL DEMO</span><span>CHECK CAREFULLY. STAY SAFE.</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
